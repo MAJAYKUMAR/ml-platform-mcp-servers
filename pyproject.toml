@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-platform-mcp-servers"
+version = "0.1.0"
+description = "MCP servers for ML platform operations: model registry, inference metrics, speech transcription"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.2,<2",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+registry = ["mlflow>=2.0"]
+speech = ["faster-whisper>=1.0"]
+
+[project.scripts]
+mcp-model-registry = "ml_platform_mcp.servers.model_registry:main"
+mcp-inference-ops = "ml_platform_mcp.servers.inference_ops:main"
+mcp-speech-transcription = "ml_platform_mcp.servers.speech_transcription:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
