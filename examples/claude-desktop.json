@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "model-registry": {
+      "command": "mcp-model-registry",
+      "env": { "MLFLOW_TRACKING_URI": "http://localhost:5000" }
+    },
+    "inference-ops": {
+      "command": "mcp-inference-ops",
+      "env": { "PROMETHEUS_URL": "http://localhost:9090" }
+    },
+    "speech-transcription": {
+      "command": "mcp-speech-transcription",
+      "env": { "MCP_ALLOWED_DIR": "/data/audio", "WHISPER_MODEL": "tiny" }
+    }
+  }
+}
